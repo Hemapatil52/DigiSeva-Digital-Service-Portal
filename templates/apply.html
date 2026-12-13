@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Apply for Service{% endblock %}{% block content %}
+<div class="form-card mx-auto wide"><a href="{{ url_for('service_list') }}">← All services</a><h2 class="mt-3">{{ service.name }}</h2><p class="text-muted">{{ service.department }}</p><div class="alert alert-info"><strong>Documents/details generally required:</strong> {{ service.requirements }}</div>
+<form method="post" enctype="multipart/form-data"><label class="form-label">Applicant name *</label><input class="form-control mb-3" name="applicant_name" value="{{ current_user.name }}" required>
+{% if is_rto %}
+<div class="panel mb-3"><h5>RTO Application Details</h5><p class="small text-muted">Enter only details relevant to the selected service. This academic portal does not submit data to an official RTO system.</p>
+<div class="row g-3"><div class="col-md-6"><label class="form-label">Date of birth</label><input class="form-control" type="date" name="date_of_birth"></div><div class="col-md-6"><label class="form-label">Existing DL / RC / application reference</label><input class="form-control" name="service_reference" placeholder="If applicable"></div>
+<div class="col-md-6"><label class="form-label">Vehicle registration number</label><input class="form-control" name="vehicle_number" placeholder="e.g. KA01AB1234"></div><div class="col-md-6"><label class="form-label">Vehicle / licence class</label><select class="form-select" name="vehicle_class"><option value="">Select if applicable</option><option>Two Wheeler</option><option>Light Motor Vehicle (LMV)</option><option>Transport Vehicle</option><option>Other</option></select></div>
+<div class="col-md-6"><label class="form-label">Preferred driving test date</label><input class="form-control" type="date" name="preferred_test_date" min="{{ today }}"></div><div class="col-md-6"><label class="form-label">Preferred RTO office</label><input class="form-control" name="rto_office" placeholder="Enter RTO office / city"></div></div></div>
+{% endif %}
+<label class="form-label">Application details *</label><textarea class="form-control mb-3" rows="5" name="details" placeholder="Enter relevant information for this request..." required></textarea>
+<label class="form-label">Supporting document (PDF/JPG/PNG, max 10 MB)</label><input class="form-control mb-3" type="file" name="document" accept=".pdf,.jpg,.jpeg,.png">
+<button class="btn btn-primary">Submit Application</button></form></div>{% endblock %}
